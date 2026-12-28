@@ -204,7 +204,7 @@ spec: WebIDL; urlPrefix: https://heycam.github.io/webidl/#
       };
     </pre>
 
-    The <code><dfn attribute for=SyncManager title=sync>sync</dfn></code> attribute exposes a {{SyncManager}}, which has an associated <a>service worker registration</a> represented by the {{ServiceWorkerRegistration}} on which the attribute is exposed.
+    The <code><dfn attribute for=ServiceWorkerRegistration title=sync>sync</dfn></code> attribute exposes a {{SyncManager}}, which has an associated <a>service worker registration</a> represented by the {{ServiceWorkerRegistration}} on which the attribute is exposed.
   </section>
 
   <section>
