@@ -333,9 +333,9 @@ spec: WebIDL; urlPrefix: https://heycam.github.io/webidl/#
         self.addEventListener('sync', event => {
           if (event.tag == 'important-thing') {
             event.waitUntil(
-              doImportantThing().catch(err => {
+              doImportantThing().catch(async err => {
                 if (event.lastChance) {
-                  self.registration.showNotification("Important thing failed");
+                  await self.registration.showNotification("Important thing failed");
                 }
                 throw err;
               })
