@@ -123,7 +123,10 @@ spec: WebIDL; urlPrefix: https://heycam.github.io/webidl/#
                 method: 'POST',
                 body: JSON.stringify(messages),
                 headers: { 'Content-Type': 'application/json' }
-              }).then(() => {
+              }).then(response => {
+                if (!response.ok) {
+                  throw new Error("Message send failed: " + response.status);
+                }
                 // Success! Remove them from the outbox
                 return removeMessagesFromOutbox(messages);
               });
@@ -444,4 +447,5 @@ spec: WebIDL; urlPrefix: https://heycam.github.io/webidl/#
     A user agent MAY impose a time limit on the lifetime extension and execution time of a {{SyncEvent}} which is stricter than the time limit imposed for {{ExtendableEvent}}s in general. In particular an event for which {{SyncEvent/lastChance}} is true MAY have a significantly shortened time limit.
 
     A user agent <dfn>will retry</dfn> a <a href="#sync-event">sync event</a> based on some user agent defined heuristics.
+  </section>
 </section>
